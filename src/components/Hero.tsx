@@ -138,7 +138,7 @@ const Hero: FC = () => {
               color: "var(--md-sys-color-on-primary)",
               boxShadow: "0 8px 32px color-mix(in srgb, var(--md-sys-color-primary) 40%, transparent)",
             }}
-            href="/programs"
+            href="/courses"
           >
             <span className="material-symbols-rounded" style={{ fontSize: "20px" }}>
               explore
@@ -161,7 +161,9 @@ const Hero: FC = () => {
               border: "1px solid color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent)",
               backdropFilter: "blur(16px)",
             }}
-            href="/tour"
+            href="https://www.youtube.com/watch?v=QuRupPh1kAU"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             <span className="material-symbols-rounded" style={{ fontSize: "20px" }}>
               play_circle
