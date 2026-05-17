@@ -89,16 +89,25 @@ export default function Testimonials() {
           </div>
 
           <h2
-            className="font-heading text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight mb-4"
+            className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-5"
             style={{ color: "var(--md-sys-color-on-surface)" }}
           >
-            Stories That
-          </h2>
-          <h2
-            className="font-heading text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight"
-            style={{ color: "var(--md-sys-color-primary)" }}
-          >
-            Inspire Excellence
+            Stories That{" "}
+            <span
+              className="relative inline-block"
+              style={{
+                color: "var(--md-sys-color-primary)",
+                textShadow: "0 0 60px color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent)",
+              }}
+            >
+              Inspire Excellence
+              <span
+                className="absolute -bottom-2 left-0 w-full h-1 rounded-full opacity-50"
+                style={{
+                  background: "linear-gradient(90deg, var(--md-sys-color-primary), transparent)",
+                }}
+              />
+            </span>
           </h2>
         </div>
 

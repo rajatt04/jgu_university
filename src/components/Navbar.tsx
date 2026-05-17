@@ -7,7 +7,7 @@ import Link from "next/link";
 const navLinks = [
   { label: "Home", href: "/" },
   {
-    label: "Programmes",
+    label: "Programme",
     href: "/courses",
     mega: [
       {
@@ -52,8 +52,6 @@ const navLinks = [
   { label: "Campus", href: "/campus" },
   { label: "Collaborations", href: "/collaborations" },
   { label: "Testimonials", href: "/#testimonials" },
-  { label: "Contact", href: "/contact" },
-  { label: "Career", href: "/career" },
   { label: "Media", href: "/media/news", mega: [
     { title: "Media Coverage", items: [
       { label: "News", href: "/media/news" },
@@ -67,6 +65,8 @@ const navLinks = [
       { label: "Awards & Recognition", href: "/media/awards-recognition" },
     ]},
   ]},
+  { label: "Career", href: "/career" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {

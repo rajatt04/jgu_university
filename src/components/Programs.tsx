@@ -138,22 +138,24 @@ export default function Programs() {
           </span>
 
           <h2
-            className="text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight mb-5"
+            className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-5"
             style={{
-
               color: "var(--md-sys-color-on-surface)",
             }}
           >
             Programmes Built{" "}
             <span
               className="relative inline-block"
-              style={{ color: "var(--md-sys-color-primary)" }}
+              style={{
+                color: "var(--md-sys-color-primary)",
+                textShadow: "0 0 60px color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent)",
+              }}
             >
               for Tomorrow
               <span
-                className="absolute -bottom-1 left-0 w-full h-0.5 rounded-full"
+                className="absolute -bottom-2 left-0 w-full h-1 rounded-full opacity-50"
                 style={{
-                  background: "linear-gradient(90deg, var(--md-sys-color-primary), color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent))",
+                  background: "linear-gradient(90deg, var(--md-sys-color-primary), transparent)",
                 }}
               />
             </span>

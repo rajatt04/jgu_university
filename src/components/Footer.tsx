@@ -272,7 +272,7 @@ export default function Footer() {
             style={{ borderTop: "1px solid var(--md-sys-color-outline-variant)" }}
           >
             <p className="font-heading text-xl font-bold" style={{ color: "var(--md-sys-color-on-surface-variant)" }}>
-              Built with ❤︎ in Surat By Piyush
+              Built with ❤️ in Surat By Piyush
             </p>
           </div>
         </div>

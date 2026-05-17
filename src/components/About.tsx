@@ -1,4 +1,8 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import type { FC } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const strengths = [
   {
@@ -46,7 +50,30 @@ const stats = [
   { value: "180+", label: "Programs" },
 ];
 
+const carouselImages = [
+  "https://raw.githubusercontent.com/rajatt04/jgu_university/refs/heads/main/public/images/slider-thumbnail-1.jpg",
+  "https://raw.githubusercontent.com/rajatt04/jgu_university/refs/heads/main/public/images/Untitled-12.webp",
+  "https://raw.githubusercontent.com/rajatt04/jgu_university/refs/heads/main/public/images/Untitled-1.webp",
+  "https://raw.githubusercontent.com/rajatt04/jgu_university/refs/heads/main/public/images/Untitled-2%20(2).webp",
+  "https://raw.githubusercontent.com/rajatt04/jgu_university/refs/heads/main/public/images/Untitled-4.webp",
+  "https://raw.githubusercontent.com/rajatt04/jgu_university/refs/heads/main/public/images/Untitled-5.webp",
+  "https://raw.githubusercontent.com/rajatt04/jgu_university/refs/heads/main/public/images/Untitled-8.webp",
+  "https://raw.githubusercontent.com/rajatt04/jgu_university/refs/heads/main/public/images/JGYCF.webp",
+  "https://raw.githubusercontent.com/rajatt04/jgu_university/refs/heads/main/public/images/JGYCF21.webp",
+  "https://raw.githubusercontent.com/rajatt04/jgu_university/refs/heads/main/public/images/Untitled-9.webp",
+  "https://raw.githubusercontent.com/rajatt04/jgu_university/refs/heads/main/public/images/Untitled-10.webp",
+];
+
 const About: FC = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % carouselImages.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section
       style={{ backgroundColor: "var(--md-sys-color-surface)" }}
@@ -145,69 +172,51 @@ const About: FC = () => {
 
         <div className="mb-20">
           <div
-            className="group relative flex aspect-video w-full cursor-pointer items-center justify-center overflow-hidden rounded-3xl"
+            className="group relative aspect-video w-full overflow-hidden rounded-3xl shadow-2xl"
             style={{
               backgroundColor: "var(--md-sys-color-surface-variant)",
               border: "1px solid var(--md-sys-color-outline-variant)",
             }}
           >
-            <img
-              src="/images/campus/10.jpg"
-              alt=""
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(135deg, var(--md-sys-color-primary-container) 0%, var(--md-sys-color-surface-variant) 50%, var(--md-sys-color-tertiary-container) 100%)",
-                opacity: 0.4,
-              }}
-            />
-
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 opacity-10"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(0deg, transparent, transparent 39px, var(--md-sys-color-outline) 39px, var(--md-sys-color-outline) 40px), repeating-linear-gradient(90deg, transparent, transparent 39px, var(--md-sys-color-outline) 39px, var(--md-sys-color-outline) 40px)",
-              }}
-            />
-
-            <div
-              className="relative z-10 flex flex-col items-center gap-4 transition-transform duration-500 group-hover:scale-105"
-            >
-              <div
-                className="flex h-20 w-20 items-center justify-center rounded-full shadow-2xl backdrop-blur-md transition-all duration-300 group-hover:shadow-[0_0_40px_color-mix(in srgb, var(--md-sys-color-primary) 40%, transparent)]"
-                style={{
-                  backgroundColor: "rgba(255,255,255,0.15)",
-                  border: "1.5px solid rgba(255,255,255,0.35)",
+            <AnimatePresence initial={false}>
+              <motion.img
+                key={currentImageIndex}
+                src={carouselImages[currentImageIndex]}
+                alt="University Life"
+                initial={{ x: "100%" }}
+                animate={{ x: 0 }}
+                exit={{ x: "-100%" }}
+                transition={{
+                  x: { type: "spring", stiffness: 300, damping: 30 },
+                  opacity: { duration: 0.4 },
                 }}
-              >
-                <span
-                  className="material-symbols-rounded text-5xl"
-                  style={{ color: "var(--md-sys-color-on-primary-container)", fontVariationSettings: "'FILL' 1" }}
-                >
-                  play_arrow
-                </span>
-              </div>
-              <p
-                className="font-body text-sm font-semibold uppercase tracking-widest backdrop-blur-sm"
-                style={{ color: "var(--md-sys-color-on-surface-variant)" }}
-              >
-                Watch Our Story
-              </p>
-            </div>
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </AnimatePresence>
 
             <div
-              className="absolute bottom-0 left-0 right-0 h-1/3"
+              aria-hidden="true"
+              className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(to top, var(--md-sys-color-surface-variant), transparent)",
-                opacity: 0.6,
+                  "linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 40%)",
               }}
             />
+
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+              {carouselImages.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setCurrentImageIndex(i)}
+                  className="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
+                  style={{
+                    width: i === currentImageIndex ? "2rem" : "0.5rem",
+                    backgroundColor: i === currentImageIndex ? "var(--md-sys-color-primary)" : "rgba(255,255,255,0.5)",
+                  }}
+                  aria-label={`Go to slide ${i + 1}`}
+                />
+              ))}
+            </div>
           </div>
         </div>
 
