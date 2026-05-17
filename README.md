@@ -67,7 +67,7 @@ src/
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Piyush/jgu_university.git
+   git clone https://github.com/rajatt04/jgu_university.git
    ```
 
 2. Install dependencies:
@@ -87,6 +87,11 @@ src/
 
 ---
 
+## Live Demo
+Check out the live application here: [https://redesignjgu.vercel.app/](https://redesignjgu.vercel.app/)
+
+---
+
 ## 📄 License
 
 This project is private and proprietary. All rights reserved.
@@ -94,4 +99,4 @@ This project is private and proprietary. All rights reserved.
 ---
 
 ## 👨‍💻 Maintainer
-**Piyush** - *Lead Developer*
+**Piyush Makwana** - *Lead Developer*
