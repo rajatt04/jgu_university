@@ -76,27 +76,11 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMega, setOpenMega] = useState<string | null>(null);
 
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    const theme = saved === "dark" ? "dark" : "light";
-    document.documentElement.className = theme;
-    setIsDark(theme === "dark");
-  }, []);
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const toggleTheme = () => {
-    const next = !isDark;
-    setIsDark(next);
-    document.documentElement.className = next ? "dark" : "light";
-    localStorage.setItem("theme", next ? "dark" : "light");
-  };
 
   const solid = !isHome || scrolled;
 
@@ -111,9 +95,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[72px] lg:h-20">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <svg viewBox="0 0 228 263" className={`w-8 h-9 shrink-0 transition-all duration-300 group-hover:scale-105 ${
-                solid ? "" : isDark ? "[&_.eml-gold]:stroke-white [&_.eml-red]:stroke-white/80 [&_.eml-dg]:fill-white [&_.eml-dr]:fill-white/80" : ""
-              }`}>
+            <svg viewBox="0 0 228 263" className={`w-8 h-9 shrink-0 transition-all duration-300 group-hover:scale-105`}>
               <style>{`.eml-gold{stroke:rgb(143,76,56);fill:none;stroke-width:4}.eml-red{stroke:rgb(186,26,26);fill:none;stroke-width:4}.eml-dg{fill:rgb(143,76,56)}.eml-dr{fill:rgb(108,93,47)}`}</style>
               <g transform="translate(-86,-263)">
                 <path className="eml-gold" d="M182.286,314.714H163.429a11.364,11.364,0,0,0-10.6,7.952c-2.667,8.083,4.333,14.5,9.083,14.5s-23.917.4-23.917.4-11.937.366-11.917,11.679,14.1,12.125,10.06,12.179c-6.83,1.259-14.821,3.914-21.226,12.238A31.32,31.32,0,0,0,110,383.188a46.649,46.649,0,0,0-1.937,11.438"/>
@@ -155,10 +137,10 @@ export default function Navbar() {
               </g>
             </svg>
             <div className="hidden sm:flex sm:flex-col sm:leading-tight">
-              <span className={`font-heading text-base font-bold tracking-tight ${solid ? "text-primary" : isDark ? "text-white" : "text-on-surface"}`}>
+              <span className={`font-heading text-base font-bold tracking-tight ${solid ? "text-primary" : "text-on-surface"}`}>
                 JG
               </span>
-              <span className={`text-[10px] font-medium tracking-wide -mt-0.5 ${solid ? "text-secondary" : isDark ? "text-white/70" : "text-on-surface-variant"}`}>
+              <span className={`text-[10px] font-medium tracking-wide -mt-0.5 ${solid ? "text-secondary" : "text-on-surface-variant"}`}>
                 University
               </span>
             </div>
@@ -174,13 +156,7 @@ export default function Navbar() {
               >
                 <Link
                   href={link.href}
-                  className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 ${
-                    solid
-                      ? "text-on-surface hover:text-primary hover:bg-primary-container/40"
-                      : isDark
-                        ? "text-white/85 hover:text-white hover:bg-white/15"
-                        : "text-on-surface hover:text-primary hover:bg-primary-container/40"
-                  }`}
+                  className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 text-on-surface hover:text-primary hover:bg-primary-container/40`}
                 >
                   {link.label}
                   {link.mega && (
@@ -214,30 +190,9 @@ export default function Navbar() {
                 )}
               </div>
             ))}
-            <button
-              onClick={toggleTheme}
-              className={`w-10 h-10 flex items-center justify-center rounded-full transition-all duration-200 ${
-                solid
-                  ? "text-on-surface-variant hover:text-primary hover:bg-primary-container/40"
-                  : isDark
-                    ? "text-white/70 hover:text-white hover:bg-white/15"
-                    : "text-on-surface-variant hover:text-primary hover:bg-primary-container/40"
-              }`}
-              aria-label="Toggle theme"
-            >
-              <span className="material-symbols-rounded">
-                {isDark ? "light_mode" : "dark_mode"}
-              </span>
-            </button>
             <Link
               href="/admission"
-              className={`ml-2 px-6 py-2.5 text-sm font-semibold rounded-full transition-all duration-200 shadow-m3-2 hover:shadow-m3-3 ${
-                solid
-                  ? "bg-primary text-white hover:bg-primary/90"
-                  : isDark
-                    ? "bg-white text-primary hover:bg-white/90"
-                    : "bg-primary text-white hover:bg-primary/90"
-              }`}
+              className={`ml-2 px-6 py-2.5 text-sm font-semibold rounded-full transition-all duration-200 shadow-m3-2 hover:shadow-m3-3 bg-primary text-white hover:bg-primary/90`}
             >
               Apply Now
             </Link>
@@ -245,12 +200,10 @@ export default function Navbar() {
 
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className={`lg:hidden w-10 h-10 flex items-center justify-center rounded-full transition-colors ${
-              solid ? "hover:bg-surface-variant" : isDark ? "hover:bg-white/15" : "hover:bg-surface-variant"
-            }`}
+            className={`lg:hidden w-10 h-10 flex items-center justify-center rounded-full transition-colors hover:bg-surface-variant`}
             aria-label="Toggle menu"
           >
-            <span className={`material-symbols-rounded ${solid ? "text-on-surface" : isDark ? "text-white" : "text-on-surface"}`}>
+            <span className={`material-symbols-rounded text-on-surface`}>
               {mobileOpen ? "close" : "menu"}
             </span>
           </button>
@@ -313,15 +266,6 @@ export default function Navbar() {
               >
                 Apply Now
               </Link>
-              <button
-                onClick={toggleTheme}
-                className="w-12 h-12 flex items-center justify-center rounded-full border border-outline-variant text-on-surface hover:bg-surface-variant transition-colors"
-                aria-label="Toggle theme"
-              >
-                <span className="material-symbols-rounded">
-                  {isDark ? "light_mode" : "dark_mode"}
-                </span>
-              </button>
             </div>
           </div>
         </div>
